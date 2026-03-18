@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhumi Porwal – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="dark"]{
+  --bg:#1a1015;--bg2:#201318;
+  --glass:rgba(255,255,255,0.05);--glass-border:rgba(255,200,200,0.12);
+  --rose:#f4a7b9;--rose2:#e87fa0;--gold:#e8c49a;
+  --text:#fdf0f0;--muted:#b08a90;
+  --nav-bg:rgba(26,16,21,0.8);
+  --blob1:#e87fa0;--blob2:#f4c6a0;--blob3:#d4a0c8;--blob4:#f0b8b8;
+}
+[data-theme="light"]{
+  --bg:#fff8f5;--bg2:#fef0ea;
+  --glass:rgba(255,255,255,0.65);--glass-border:rgba(220,140,160,0.2);
+  --rose:#c9516f;--rose2:#b03d5a;--gold:#9a6030;
+  --text:#3a1a22;--muted:#9a6070;
+  --nav-bg:rgba(255,248,245,0.85);
+  --blob1:#f4a7b9;--blob2:#f8d0b0;--blob3:#e0b8d8;--blob4:#f8c8c8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;transition:background .5s,color .5s;}
+
+/* CURSOR */
+.cursor{position:fixed;width:28px;height:28px;border:1.5px solid rgba(244,167,185,0.55);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+.cursor-dot{position:fixed;width:5px;height:5px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+
+/* AURORA - pointer-events none is critical */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none !important;overflow:hidden;}
+.ab{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none !important;}
+[data-theme="dark"] .ab{opacity:0.18;}
+[data-theme="light"] .ab{opacity:0.22;}
+.ab:nth-child(1){width:650px;height:500px;background:radial-gradient(circle,var(--blob1),transparent);top:-100px;left:-100px;animation:drift 22s ease-in-out infinite alternate;}
+.ab:nth-child(2){width:550px;height:550px;background:radial-gradient(circle,var(--blob2),transparent);top:25%;right:-150px;animation:drift 26s ease-in-out infinite alternate;animation-delay:-6s;}
+.ab:nth-child(3){width:500px;height:380px;background:radial-gradient(circle,var(--blob3),transparent);bottom:-80px;left:30%;animation:drift 24s ease-in-out infinite alternate;animation-delay:-12s;}
+.ab:nth-child(4){width:400px;height:400px;background:radial-gradient(circle,var(--blob4),transparent);top:55%;left:-60px;animation:drift 30s ease-in-out infinite alternate;animation-delay:-4s;}
+@keyframes drift{from{transform:translate(0,0) scale(1);}to{transform:translate(50px,35px) scale(1.12);}}
+
+/* STARS - pointer-events none is critical */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none !important;}
+.star{position:absolute;border-radius:50%;pointer-events:none !important;animation:twinkle var(--d,3s) ease-in-out infinite alternate;}
+[data-theme="dark"] .star{width:2px;height:2px;background:rgba(255,220,220,0.8);}
+[data-theme="light"] .star{width:2px;height:2px;background:rgba(200,120,140,0.4);}
+@keyframes twinkle{from{opacity:0.1;transform:scale(0.8);}to{opacity:0.8;transform:scale(1.3);}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);transition:background .5s;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;transition:color .3s;position:relative;z-index:1001;}
+.nav-links a:hover{color:var(--rose);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-resume{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.5rem 1.1rem;border-radius:5px;border:1px solid rgba(244,167,185,0.4);color:var(--rose);text-decoration:none;transition:background .3s,box-shadow .3s;position:relative;z-index:1001;}
+.nav-resume:hover{background:rgba(244,167,185,0.1);box-shadow:0 0 20px rgba(244,167,185,0.2);}
+
+/* THEME TOGGLE */
+.theme-toggle{width:44px;height:24px;border-radius:100px;border:1.5px solid var(--glass-border);background:var(--glass);cursor:pointer;position:relative;transition:background .4s;backdrop-filter:blur(10px);z-index:1001;}
+.theme-toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;top:2px;left:2px;transition:transform .4s,background .4s;}
+[data-theme="dark"] .theme-toggle::after{background:#f4a7b9;transform:translateX(0);}
+[data-theme="light"] .theme-toggle::after{background:#c9516f;transform:translateX(20px);}
+.toggle-icons{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-size:9px;pointer-events:none;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:3rem;padding:8rem 5rem 5rem;position:relative;z-index:1;}
+.hero-content{max-width:580px;flex-shrink:0;}
+
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--rose);border:1px solid rgba(244,167,185,0.3);padding:0.4rem 1rem;border-radius:100px;background:rgba(244,167,185,0.07);margin-bottom:2rem;animation:fadeUp .9s ease both;}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--rose);border-radius:50%;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.8rem,8vw,7rem);font-weight:700;line-height:1.0;animation:fadeUp .9s .15s ease both;}
+.hero h1 .first{color:var(--text);}
+.hero h1 .last{font-style:italic;display:block;background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 60%,var(--rose2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:fadeUp .9s .15s ease both,gshift 6s ease-in-out infinite;}
+@keyframes gshift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.hero-role{margin-top:1.2rem;font-size:0.95rem;color:var(--rose);font-family:'JetBrains Mono',monospace;animation:fadeUp .9s .25s ease both;opacity:0.8;}
+.hero-desc{margin-top:1.4rem;font-size:1rem;color:var(--muted);line-height:1.8;max-width:520px;animation:fadeUp .9s .35s ease both;}
+.hero-desc strong{color:var(--text);font-weight:500;}
+.hero-actions{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .9s .45s ease both;}
+
+/* BUTTONS */
+.btn-glow{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border-radius:8px;background:linear-gradient(135deg,rgba(244,167,185,0.15),rgba(232,196,154,0.15));border:1px solid rgba(244,167,185,0.35);color:var(--rose);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;transition:transform .2s,box-shadow .3s;backdrop-filter:blur(10px);}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(244,167,185,0.25);}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border-radius:8px;border:1px solid var(--glass-border);color:var(--text);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;transition:border-color .3s,color .3s,transform .2s;}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-3px);}
+
+/* HERO RIGHT SIDE */
+.hero-floats{display:flex;flex-direction:column;justify-content:center;gap:2rem;z-index:2;animation:fadeUp .9s .6s ease both;flex:0 0 320px;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fcard{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(20px);border-radius:14px;padding:1.2rem 1.5rem;text-align:center;transition:transform .3s,box-shadow .3s;}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(244,167,185,0.15);}
+.fnum{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.flabel{font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-top:0.3rem;}
+
+/* QUOTE BOX - no card, just text */
+.quote-box{border-left:2px solid rgba(244,167,185,0.45);padding-left:1.5rem;}
+.quote-mark{font-size:3rem;line-height:1;font-family:'Cormorant Garamond',serif;color:var(--rose);opacity:0.4;margin-bottom:0.4rem;}
+#quoteText{font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.75;color:var(--text);font-style:italic;transition:opacity 0.45s ease;opacity:1;}
+#quoteAuthor{margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--rose);opacity:1;transition:opacity 0.45s ease;}
+#quoteDots{margin-top:0.8rem;display:flex;gap:0.4rem;}
+
+/* SECTIONS */
+section{padding:7rem 4rem;position:relative;z-index:1;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.67rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--rose);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.8rem;}
+.eyebrow::after{content:'';width:50px;height:1px;background:linear-gradient(90deg,var(--rose),transparent);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.1;margin-bottom:3rem;}
+.sec-title em{font-style:italic;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* GLASS CARD */
+.gc{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(20px);border-radius:16px;transition:transform .3s,border-color .3s,box-shadow .3s,background .5s;}
+
+/* ABOUT */
+.about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:start;}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem;font-size:1rem;}
+.about-text p strong{color:var(--text);font-weight:500;}
+.pills{display:flex;flex-direction:column;gap:0.8rem;margin-top:1.8rem;}
+.pill{display:flex;align-items:center;gap:1rem;padding:0.85rem 1.2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;backdrop-filter:blur(10px);}
+.pill-icon{font-size:1rem;}
+.pill-key{font-size:0.63rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+.pill-val{font-size:0.9rem;color:var(--text);}
+.about-rcard{padding:2.5rem;position:relative;overflow:hidden;}
+.about-rcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose2));}
+.cgpa-big{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:700;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;text-align:center;}
+.cgpa-sub{font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;text-align:center;margin-bottom:2rem;}
+.ach-list{display:flex;flex-direction:column;gap:0.75rem;}
+.ach{display:flex;gap:0.8rem;font-size:0.87rem;color:var(--muted);align-items:flex-start;line-height:1.5;}
+.ach-dot{width:5px;height:5px;min-width:5px;background:var(--rose);border-radius:50%;margin-top:0.5rem;}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.5rem;}
+.exp-item{display:grid;grid-template-columns:130px 1fr;gap:2rem;padding:2rem 2.5rem;align-items:start;}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);padding-top:0.35rem;line-height:1.7;}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:0.25rem;}
+.exp-co{font-family:'JetBrains Mono',monospace;font-size:0.76rem;margin-bottom:1rem;}
+.exp-co.r{color:var(--rose);}.exp-co.g{color:var(--gold);}
+.exp-pts{display:flex;flex-direction:column;gap:0.5rem;}
+.exp-pt{display:flex;gap:0.7rem;font-size:0.88rem;color:var(--muted);align-items:flex-start;}
+.exp-pt::before{content:'›';color:var(--rose);font-size:1.1rem;line-height:1.3;flex-shrink:0;}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;}
+.pcard{padding:2.2rem;position:relative;overflow:hidden;}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(244,167,185,0.3);box-shadow:0 30px 80px rgba(244,167,185,0.1);}
+.pnum{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:700;position:absolute;top:1rem;right:1.5rem;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0.1;line-height:1;}
+.ptags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem;}
+.ptag{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;padding:0.22rem 0.65rem;border:1px solid rgba(244,167,185,0.25);color:var(--rose);border-radius:100px;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:0.8rem;}
+.pdesc{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+.plinks{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.plink{display:inline-flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:6px;border:1px solid;transition:background .2s,gap .2s;}
+.plink.demo{color:var(--rose);border-color:rgba(244,167,185,0.3);background:rgba(244,167,185,0.07);}
+.plink.demo:hover{background:rgba(244,167,185,0.15);gap:0.7rem;}
+.plink.gh{color:var(--gold);border-color:rgba(232,196,154,0.3);background:rgba(232,196,154,0.07);}
+.plink.gh:hover{background:rgba(232,196,154,0.15);gap:0.7rem;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.scat{margin-bottom:2.5rem;}
+.scat-title{font-family:'JetBrains Mono',monospace;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.chips{display:flex;flex-wrap:wrap;gap:0.6rem;}
+.chip{display:flex;align-items:center;gap:0.45rem;padding:0.5rem 0.95rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;font-size:0.84rem;color:var(--text);transition:border-color .3s,color .3s,transform .2s;backdrop-filter:blur(10px);}
+.chip:hover{border-color:rgba(244,167,185,0.4);color:var(--rose);transform:translateY(-2px);}
+.certs{display:flex;flex-direction:column;gap:0.75rem;}
+.cert{display:flex;align-items:center;gap:0.9rem;padding:0.85rem 1.1rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;font-size:0.87rem;color:var(--muted);backdrop-filter:blur(10px);}
+.cert::before{content:'🌸';}
+
+/* HOBBIES - 4 col grid */
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.hcard{padding:1.8rem 1.2rem;text-align:center;}
+.hcard:hover{transform:translateY(-5px);border-color:rgba(244,167,185,0.3);box-shadow:0 16px 48px rgba(244,167,185,0.1);}
+.hglyph{font-size:2.2rem;margin-bottom:0.8rem;display:block;}
+.hname{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:0.4rem;}
+.hnote{font-size:0.8rem;color:var(--muted);line-height:1.5;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-intro p{color:var(--muted);line-height:1.8;margin-bottom:1.8rem;}
+.clinks{display:flex;flex-direction:column;gap:0.7rem;}
+.clink{display:flex;align-items:center;gap:1.1rem;padding:0.95rem 1.3rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;text-decoration:none;color:var(--text);backdrop-filter:blur(10px);transition:border-color .3s,transform .2s;}
+.clink:hover{border-color:rgba(244,167,185,0.35);transform:translateX(5px);}
+.clink:hover .clink-val{color:var(--rose);}
+.clink-icon{font-size:1rem;width:20px;text-align:center;}
+.clink-label{font-size:0.63rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+.clink-val{font-size:0.87rem;color:var(--text);transition:color .3s;}
+.cform{padding:2.5rem;}
+.cform h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:0.63rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:0.45rem;}
+.fg input,.fg textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--text);padding:0.8rem 1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.93rem;outline:none;transition:border-color .3s;resize:vertical;}
+[data-theme="light"] .fg input,[data-theme="light"] .fg textarea{background:rgba(255,255,255,0.7);}
+.fg input:focus,.fg textarea:focus{border-color:rgba(244,167,185,0.5);}
+.fg textarea{min-height:100px;}
+.fbtn{width:100%;padding:0.95rem;background:linear-gradient(135deg,rgba(244,167,185,0.15),rgba(232,196,154,0.15));border:1px solid rgba(244,167,185,0.35);color:var(--rose);font-family:'JetBrains Mono',monospace;font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;border-radius:8px;cursor:pointer;transition:box-shadow .3s,transform .2s;}
+.fbtn:hover{box-shadow:0 0 30px rgba(244,167,185,0.25);transform:translateY(-2px);}
+
+/* FOOTER */
+footer{padding:2.5rem 4rem;border-top:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;background:var(--bg2);position:relative;z-index:1;transition:background .5s;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,var(--rose),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-copy{font-size:0.73rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease;}
+.reveal.hidden{opacity:0;transform:translateY(28px);}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--rose),var(--gold));border-radius:2px;}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:2rem;}
+  .hero-floats{display:none;}
+  section{padding:5rem 1.5rem;}
+  .about-grid,.contact-grid,.skills-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .exp-item{grid-template-columns:1fr;gap:0.3rem;padding:1.5rem;}
+  .hgrid{grid-template-columns:repeat(2,1fr);}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-dot" id="curDot"></div>
+<div class="aurora"><div class="ab"></div><div class="ab"></div><div class="ab"></div><div class="ab"></div></div>
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="nav-logo">BP.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#hobbies">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">
+      <div class="toggle-icons"><span>🌙</span><span>☀️</span></div>
+    </button>
+    <a href="https://drive.google.com/file/d/1rKNkBsV7rHru0N4eRoabcxP5DtWGx29F/view" target="_blank" class="nav-resume">↓ Resume</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Open to Internships &amp; Collaborations</span>
+    <h1><span class="first">Bhumi</span><span class="last">Porwal</span></h1>
+    <div class="hero-role">B.Tech CSE (Data Science) · SKIT Jaipur · 3rd Year</div>
+    <p class="hero-desc">Building at the intersection of <strong>data, intelligence &amp; design</strong>. Passionate about ML &amp; AI, detail-oriented in everything I do — and yes, I also sing, write, and make videos. 🌸</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-glow">View Projects →</a>
+      <a href="#contact" class="btn-ghost">Let's Connect →</a>
+    </div>
+  </div>
+  <div class="hero-floats">
+    <div class="quote-box">
+      <div class="quote-mark">"</div>
+      <div id="quoteText">The best way to predict the future is to create it.</div>
+      <div id="quoteAuthor">— Peter Drucker</div>
+      <div id="quoteDots"></div>
+    </div>
+    <div class="stats-row">
+      <div class="fcard gc"><div class="fnum">9.45</div><div class="flabel">CGPA</div></div>
+      <div class="fcard gc"><div class="fnum">2+</div><div class="flabel">Internships</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">01 · About</div>
+  <h2 class="sec-title">More than just <em>a developer</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Hey! I'm <strong>Bhumi Porwal</strong> — a curious, detail-driven CS student specialising in Data Science at SKIT, Jaipur. Currently in my 3rd year, exploring the vast world of ML and AI.</p>
+      <p>I believe great engineers are great communicators first. Whether it's writing code or writing in my journal, I care deeply about <strong>clarity, empathy, and storytelling</strong>.</p>
+      <p>Away from the screen, I find rhythm in <strong>singing</strong>, meaning in <strong>writing</strong>, and joy in <strong>creating content</strong> — because creativity keeps curiosity alive.</p>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">🎓</span><div><div class="pill-key">College</div><div class="pill-val">SKIT, Jaipur (2023–2027)</div></div></div>
+        <div class="pill"><span class="pill-icon">📍</span><div><div class="pill-key">Location</div><div class="pill-val">Rajasthan, India</div></div></div>
+        <div class="pill"><span class="pill-icon">🔭</span><div><div class="pill-key">Focus</div><div class="pill-val">Machine Learning &amp; AI</div></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="gc about-rcard">
+        <div class="cgpa-big">9.45</div>
+        <div class="cgpa-sub">Current CGPA · B.Tech CSE</div>
+        <div class="ach-list">
+          <div class="ach"><div class="ach-dot"></div>Lawn Tennis – Runner Up, District Level 🏸</div>
+          <div class="ach"><div class="ach-dot"></div>Hackathon – Innov8 @ JECRC University</div>
+          <div class="ach"><div class="ach-dot"></div>Documentation Lead – Pravah 2026 Annual Fest</div>
+          <div class="ach"><div class="ach-dot"></div>Toast Master's Club &amp; Antrakshari Events</div>
+          <div class="ach"><div class="ach-dot"></div>4× NPTEL Certified (OOP, DBMS, Soft Skills, Psychology)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg);">
+  <div class="eyebrow">02 · Experience</div>
+  <h2 class="sec-title">Where I've <em>grown</em></h2>
+  <div class="exp-list">
+    <div class="gc exp-item reveal">
+      <div class="exp-period">Jun – Jul<br/>2025</div>
+      <div>
+        <div class="exp-title">Data Science Intern</div>
+        <div class="exp-co r">Coplur Technology · Jaipur</div>
+        <div class="exp-pts">
+          <div class="exp-pt">45-day intensive training in Python, Databricks &amp; Power BI</div>
+          <div class="exp-pt">Developed data analysis &amp; visualisation skills on real datasets</div>
+          <div class="exp-pt">Participated in mock interviews and collaborative team projects</div>
+        </div>
+      </div>
+    </div>
+    <div class="gc exp-item reveal">
+      <div class="exp-period">Jul<br/>2024</div>
+      <div>
+        <div class="exp-title">Software Engineering Intern</div>
+        <div class="exp-co g">Kistechnosoftware Pvt. Ltd · Jaipur</div>
+        <div class="exp-pts">
+          <div class="exp-pt">Built responsive web pages with HTML, CSS &amp; JavaScript</div>
+          <div class="exp-pt">Managed project codebase with Git &amp; GitHub workflows</div>
+          <div class="exp-pt">Enhanced UI design consistency and overall page performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--bg2);">
+  <div class="eyebrow">03 · Projects</div>
+  <h2 class="sec-title">Things I've <em>shipped</em></h2>
+  <div class="projects-grid">
+    <div class="gc pcard reveal">
+      <div class="pnum">01</div>
+      <div class="ptags"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">Bootstrap 5</span><span class="ptag">Responsive</span></div>
+      <div class="pname">Laxmi Glass House</div>
+      <p class="pdesc">A fully responsive shop website showcasing products and owner information. Built with a mobile-first approach for seamless viewing across all devices.</p>
+      <div class="plinks">
+        <a href="https://laxmiglasshouse.netlify.app/" target="_blank" class="plink demo">🌐 Live Demo →</a>
+        <a href="https://github.com/bhumiporwal10/Shop-Website" target="_blank" class="plink gh">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="gc pcard reveal">
+      <div class="pnum">02</div>
+      <div class="ptags"><span class="ptag">HTML/CSS/JS</span><span class="ptag">Bootstrap</span><span class="ptag">Flask</span><span class="ptag">SQLite</span></div>
+      <div class="pname">Takora – Task Manager</div>
+      <p class="pdesc">A daily habit &amp; task management app with habit tracker, "talk to your future self" journaling, and affirmations — powered by Flask backend.</p>
+      <div class="plinks">
+        <a href="https://github.com/Bhumikhandelwal28/Taskora-Smart-Daily-Productivity-Assistant" target="_blank" class="plink gh">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--bg);">
+  <div class="eyebrow">04 · Skills</div>
+  <h2 class="sec-title">My <em>toolkit</em></h2>
+  <div class="skills-grid reveal">
+    <div>
+      <div class="scat"><div class="scat-title">Languages</div><div class="chips"><div class="chip">🐍 Python</div><div class="chip">⚙️ C++</div><div class="chip">🗄️ SQL</div><div class="chip">🌐 HTML</div><div class="chip">🎨 CSS</div></div></div>
+      <div class="scat"><div class="scat-title">Libraries &amp; Tools</div><div class="chips"><div class="chip">NumPy</div><div class="chip">Pandas</div><div class="chip">Power BI</div><div class="chip">Excel</div><div class="chip">Databricks</div><div class="chip">Git &amp; GitHub</div><div class="chip">SQLite</div><div class="chip">Flask</div><div class="chip">VS Code</div></div></div>
+      <div class="scat"><div class="scat-title">Core Areas</div><div class="chips"><div class="chip">Machine Learning</div><div class="chip">Data Structures</div><div class="chip">DBMS</div><div class="chip">OOP</div><div class="chip">Computer Networks</div></div></div>
+    </div>
+    <div>
+      <div class="scat-title" style="margin-bottom:1rem;">Certifications</div>
+      <div class="certs">
+        <div class="cert">NPTEL – Object Oriented Programming</div>
+        <div class="cert">NPTEL – Database Management Systems</div>
+        <div class="cert">NPTEL – Soft Skills</div>
+        <div class="cert">NPTEL – Psychology</div>
+        <div class="cert">Data Science Training · Coplur Technology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies" style="background:var(--bg2);">
+  <div class="eyebrow">05 · Beyond the Screen</div>
+  <h2 class="sec-title">What makes me <em>me</em></h2>
+  <div class="hgrid reveal">
+    <div class="gc hcard"><span class="hglyph">🧩</span><div class="hname">Problem Solver</div><p class="hnote">I love breaking down complex problems — from DSA to real-world data puzzles.</p></div>
+    <div class="gc hcard"><span class="hglyph">🎵</span><div class="hname">Singing</div><p class="hnote">Music is my emotional language. Singing is how I reset and feel alive.</p></div>
+    <div class="gc hcard"><span class="hglyph">📊</span><div class="hname">Data Storyteller</div><p class="hnote">I don't just analyse data — I find the story inside it and make it speak.</p></div>
+    <div class="gc hcard"><span class="hglyph">✍️</span><div class="hname">Writing</div><p class="hnote">From journaling to docs — words are how I make things clear.</p></div>
+    <div class="gc hcard"><span class="hglyph">🎯</span><div class="hname">Detail Oriented</div><p class="hnote">Whether it's a dataset or a design — I notice the little things that matter.</p></div>
+    <div class="gc hcard"><span class="hglyph">🎬</span><div class="hname">Content Creation</div><p class="hnote">Editing, storytelling, visual content — I love crafting things people enjoy.</p></div>
+    <div class="gc hcard"><span class="hglyph">🤝</span><div class="hname">Communicator</div><p class="hnote">From Toast Master's to team leads — clarity is my superpower.</p></div>
+    <div class="gc hcard"><span class="hglyph">🏸</span><div class="hname">Lawn Tennis</div><p class="hnote">District-level runner up. Sport taught me that consistency beats intensity.</p></div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg);">
+  <div class="eyebrow">06 · Contact</div>
+  <h2 class="sec-title">Let's <em>talk</em></h2>
+  <div class="contact-grid">
+    <div class="contact-intro reveal">
+      <p>Whether it's an internship, a collab, or just a great conversation about AI and data — I'd love to connect. Find me anywhere below 🌸</p>
+      <div class="clinks">
+        <a href="mailto:bhumiporwal2005@gmail.com" class="clink">
+          <span class="clink-icon">📧</span>
+          <div><div class="clink-label">Email</div><div class="clink-val">bhumiporwal2005@gmail.com</div></div>
+        </a>
+        <a href="https://linkedin.com/in/bhumiporwal" target="_blank" class="clink">
+          <span class="clink-icon">💼</span>
+          <div><div class="clink-label">LinkedIn</div><div class="clink-val">linkedin.com/in/bhumiporwal</div></div>
+        </a>
+        <a href="https://github.com/bhumiporwal10" target="_blank" class="clink">
+          <span class="clink-icon">🐙</span>
+          <div><div class="clink-label">GitHub</div><div class="clink-val">github.com/bhumiporwal10</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="gc cform">
+        <h3>Send a Message 🌸</h3>
+        <div class="fg"><label>Your Name</label><input type="text" id="fname" placeholder="What's your name?"/></div>
+        <div class="fg"><label>Email</label><input type="email" id="femail" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Message</label><textarea id="fmsg" placeholder="What's on your mind?"></textarea></div>
+        <button class="fbtn" id="fsubmit" onclick="sendMsg()">Send Message →</button>
+        <div id="fstatus" style="margin-top:1rem;font-size:0.82rem;font-family:'JetBrains Mono',monospace;text-align:center;display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Bhumi Porwal</div>
+  <div class="footer-copy">© 2025 · Crafted with roses, code &amp; stardust 🌸</div>
+</footer>
+
+<script>
+// QUOTES
+var quotes=[
+  {text:"The question is not whether machines can think, but whether we can think without them.",author:"— Alan Turing"},
+  {text:"She turned her can'ts into cans and her dreams into plans.",author:"— Kobi Yamada"},
+  {text:"Data is the new poetry — it tells stories no one else can see.",author:"— Anonymous"},
+  {text:"In the middle of every difficulty lies opportunity.",author:"— Albert Einstein"},
+  {text:"The best way to predict the future is to create it.",author:"— Peter Drucker"},
+  {text:"Not all those who wander are lost — some are just debugging.",author:"— Coder's Proverb"},
+  {text:"She is made of stardust and code, of moonlight and algorithms.",author:"— Anonymous"},
+  {text:"Somewhere, something incredible is waiting to be known.",author:"— Carl Sagan"},
+  {text:"First, solve the problem. Then, write the code.",author:"— John Johnson"},
+  {text:"She believed she could, so she did — one commit at a time.",author:"— Anonymous"},
+  {text:"The universe is made of stories, not atoms.",author:"— Muriel Rukeyser"},
+  {text:"AI is not magic. It is mathematics, data, and a lot of curiosity.",author:"— Anonymous"}
+];
+var qi=0;
+
+function setQuote(i,fade){
+  var t=document.getElementById('quoteText');
+  var a=document.getElementById('quoteAuthor');
+  var d=document.getElementById('quoteDots');
+  if(!t||!a)return;
+  qi=i;
+  if(fade){
+    t.style.opacity='0'; a.style.opacity='0';
+    setTimeout(function(){
+      t.textContent=quotes[qi].text;
+      a.textContent=quotes[qi].author;
+      t.style.opacity='1'; a.style.opacity='1';
+      buildDots(d);
+    },400);
+  } else {
+    t.textContent=quotes[qi].text;
+    a.textContent=quotes[qi].author;
+    buildDots(d);
+  }
+}
+
+function buildDots(d){
+  if(!d)return;
+  d.innerHTML='';
+  for(var j=0;j<quotes.length;j++){
+    (function(j){
+      var dot=document.createElement('div');
+      dot.style.cssText='width:5px;height:5px;border-radius:50%;background:var(--rose);opacity:'+(j===qi?'0.9':'0.2')+';cursor:pointer;flex-shrink:0;transition:opacity .3s;margin-right:3px;';
+      dot.onclick=function(){setQuote(j,true);};
+      d.appendChild(dot);
+    })(j);
+  }
+}
+
+setQuote(0,false);
+setInterval(function(){ setQuote((qi+1)%quotes.length,true); },4500);
+
+// THEME
+var htmlEl=document.documentElement;
+var savedTheme=localStorage.getItem('bp-theme')||'dark';
+htmlEl.setAttribute('data-theme',savedTheme);
+document.getElementById('themeToggle').onclick=function(){
+  var next=htmlEl.getAttribute('data-theme')==='dark'?'light':'dark';
+  htmlEl.setAttribute('data-theme',next);
+  localStorage.setItem('bp-theme',next);
+  renderStars();
+};
+
+// STARS
+function renderStars(){
+  var el=document.getElementById('stars');
+  el.innerHTML='';
+  for(var i=0;i<120;i++){
+    var s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.setProperty('--d',(2+Math.random()*4)+'s');
+    s.style.opacity=(0.15+Math.random()*0.6)+'';
+    s.style.animationDelay=(Math.random()*6)+'s';
+    el.appendChild(s);
+  }
+}
+renderStars();
+
+// CURSOR
+var cur=document.getElementById('cur');
+var dot=document.getElementById('curDot');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+(function anim(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; cur.style.left=rx+'px'; cur.style.top=ry+'px'; requestAnimationFrame(anim); })();
+document.querySelectorAll('a,button,.chip,.gc').forEach(function(el){
+  el.addEventListener('mouseenter',function(){ cur.style.width='48px'; cur.style.height='48px'; });
+  el.addEventListener('mouseleave',function(){ cur.style.width='28px'; cur.style.height='28px'; });
+});
+
+// SCROLL REVEAL
+var revEls=document.querySelectorAll('.reveal');
+revEls.forEach(function(r){ r.classList.add('hidden'); });
+var revObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.remove('hidden'); });
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+revEls.forEach(function(r){ revObs.observe(r); });
+
+// 3D TILT
+document.querySelectorAll('.gc').forEach(function(c){
+  c.addEventListener('mousemove',function(e){
+    var r=c.getBoundingClientRect();
+    var x=((e.clientX-r.left)/r.width-0.5)*10;
+    var y=((e.clientY-r.top)/r.height-0.5)*-10;
+    c.style.transform='perspective(700px) rotateX('+y+'deg) rotateY('+x+'deg) translateY(-4px)';
+  });
+  c.addEventListener('mouseleave',function(){ c.style.transform=''; });
+});
+
+// NAV SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var target=document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// NAV ACTIVE
+window.addEventListener('scroll',function(){
+  var cur='';
+  document.querySelectorAll('section[id]').forEach(function(s){
+    if(window.scrollY>=s.offsetTop-160) cur=s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.style.color=a.getAttribute('href')==='#'+cur?'var(--rose)':'';
+  });
+});
+
+// CONTACT FORM
+window.sendMsg=function(){
+  var name=document.getElementById('fname').value.trim();
+  var email=document.getElementById('femail').value.trim();
+  var msg=document.getElementById('fmsg').value.trim();
+  var status=document.getElementById('fstatus');
+  var btn=document.getElementById('fsubmit');
+  if(!name||!email||!msg){
+    status.style.display='block'; status.style.color='var(--rose2)';
+    status.textContent='Please fill in all fields! 🌸'; return;
+  }
+  btn.textContent='Sending...'; btn.disabled=true;
+  fetch('https://formspree.io/f/mpqykjjg',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:name,email:email,message:msg})
+  }).then(function(res){
+    status.style.display='block';
+    if(res.ok){
+      status.style.color='var(--rose)';
+      status.textContent='Message sent! Bhumi will get back to you soon 🌸';
+      document.getElementById('fname').value='';
+      document.getElementById('femail').value='';
+      document.getElementById('fmsg').value='';
+    } else {
+      status.style.color='var(--rose2)';
+      status.textContent='Something went wrong. Try emailing directly!';
+    }
+    btn.textContent='Send Message →'; btn.disabled=false;
+  }).catch(function(){
+    status.style.display='block'; status.style.color='var(--rose2)';
+    status.textContent='Something went wrong. Try emailing directly!';
+    btn.textContent='Send Message →'; btn.disabled=false;
+  });
+};
+</script>
+</body>
+</html>
